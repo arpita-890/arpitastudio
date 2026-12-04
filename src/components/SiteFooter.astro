@@ -1,0 +1,17 @@
+---
+import { GAMES } from '../config';
+---
+
+<footer class="site-footer">
+  <p>
+    {GAMES.map((g) => (<><a href={`/${g.slug}/`}>{g.name}</a> · <a href={`/${g.slug}/privacy-policy/`}>{g.name} Privacy Policy</a> · </>))}
+    <a href="/privacy-policy/">Studio Privacy Policy</a>
+  </p>
+  <p>© {new Date().getFullYear()} Arpita Studio</p>
+</footer>
+
+<style>
+  .site-footer { text-align: center; padding: 0 20px 40px; font-weight: 800; font-size: 15px; }
+  .site-footer p { margin: 6px 0; }
+  .site-footer a { color: var(--ink); }
+</style>

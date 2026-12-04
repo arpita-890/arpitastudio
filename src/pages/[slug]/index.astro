@@ -1,0 +1,193 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PlayBadge from '../../components/PlayBadge.astro';
+import PolicyBody from '../../components/PolicyBody.astro';
+import { POLICIES } from '../../policies';
+import { DEVELOPER_NAME, GAMES, SITE_URL, playUrl, type Game } from '../../config';
+
+export function getStaticPaths() {
+  return GAMES.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const pageUrl = `${SITE_URL}/${game.slug}/`;
+const privacyUrl = `/${game.slug}/privacy-policy/`;
+const policy = POLICIES[game.slug];
+if (!policy) throw new Error(`No privacy policy for ${game.slug}: add it in src/policies/`);
+const PolicyText = policy.Body;
+const others = GAMES.filter((g) => g.slug !== game.slug);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: game.name,
+    description: game.seoDescription,
+    url: pageUrl,
+    image: new URL(game.icon, SITE_URL).href,
+    applicationCategory: 'GameApplication',
+    applicationSubCategory: game.genre,
+    genre: game.genre,
+    operatingSystem: 'Android',
+    installUrl: playUrl(game),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Arpita Studio', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: game.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Base
+  title={game.seoTitle}
+  description={game.seoDescription}
+  ogImage={game.icon}
+  icon={game.icon}
+  robots="index, follow"
+  jsonLd={jsonLd}
+>
+  <SiteNav />
+
+  <nav class="wrap crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">{game.name}</span>
+  </nav>
+
+  <header class="wrap hero box" style={`background: ${game.bg}`}>
+    <img src={game.icon} alt={`${game.name} app icon`} width="260" height="260" />
+    <div>
+      <span class="kind">{game.kind}</span>
+      <h1>{game.name}</h1>
+      <p class="lead">{game.description}</p>
+      <ul class="tags">
+        {game.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+      <PlayBadge href={playUrl(game)} />
+    </div>
+  </header>
+
+  <section class="wrap about">
+    <h2>About {game.name}</h2>
+    {game.about.map((para) => <p>{para}</p>)}
+  </section>
+
+  <section class="wrap features">
+    <h2>Features</h2>
+    <div class="grid">
+      {
+        game.features.map((f) => (
+          <div class="feature box">
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap privacy box" id="privacy-policy" aria-labelledby="privacy-heading">
+    <div class="privacy-head" style={`background: ${game.bg}`}>
+      <span class="eyebrow">Your privacy matters</span>
+      <h2 id="privacy-heading">{policy.heading}</h2>
+      <p>{policy.intro}</p>
+      <p class="dates">Effective date: {policy.effectiveDate} · Last updated: {policy.lastUpdated}</p>
+      <nav aria-label={`${policy.heading} contents`}>
+        <ol>
+          {policy.toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </nav>
+      <p class="standalone">Also at <a href={privacyUrl}>{SITE_URL}{privacyUrl}</a></p>
+    </div>
+    <div class="privacy-text">
+      <PolicyBody><PolicyText /></PolicyBody>
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="wrap more">
+        <h2>More games from Arpita Studio</h2>
+        <ul>
+          {others.map((g) => (
+            <li>
+              <a class="other box" href={`/${g.slug}/`} style={`background: ${g.bg}`}>
+                <img src={g.icon} alt="" width="72" height="72" loading="lazy" />
+                <span>
+                  <b>{g.name}</b>
+                  <small>{g.kind}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <SiteFooter />
+</Base>
+
+<style is:global>
+  body { font-size: 18px; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; margin: 0; line-height: 1.05; }
+</style>
+
+<style>
+  .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .crumbs { font-weight: 800; font-size: 15px; margin-bottom: 18px; }
+  .crumbs a { color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 40px; align-items: center; margin-bottom: 70px; }
+  .hero img { width: 100%; height: auto; border: 4px solid var(--ink); border-radius: 48px; box-shadow: 8px 8px 0 var(--ink); }
+  .kind { font-weight: 900; color: var(--pink); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+  h1 { font-size: clamp(48px, 7vw, 76px); margin: 6px 0 12px; }
+  .lead { font-size: 20px; margin: 0 0 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .tags li { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 5px 12px; font-weight: 900; font-size: 15px; }
+
+  section { margin-bottom: 70px; }
+  section h2 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 20px; }
+  .about p { max-width: 760px; font-size: 19px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .feature { background: #fff; padding: 24px; }
+  .feature h3 { font-size: 26px; margin-bottom: 8px; }
+  .feature p { margin: 0; }
+
+  .privacy { background: #fff; padding: 0; overflow: hidden; font-size: 17px; line-height: 1.75; }
+  .privacy-head { padding: 40px; border-bottom: 4px solid var(--ink); }
+  .privacy-head p { max-width: 760px; margin: 0 0 10px; }
+  .eyebrow { display: inline-block; background: var(--mint); border: 3px solid var(--ink); border-radius: 99px; padding: 3px 14px; font-weight: 900; font-size: 14px; transform: rotate(-2deg); margin-bottom: 12px; }
+  .dates { font-weight: 800; font-size: 14px; }
+  .privacy-head ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 18px 0; }
+  .privacy-head ol a { display: block; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 2px 10px; font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: none; }
+  .privacy-head ol a:hover { background: var(--yellow); }
+  .standalone { font-size: 14px; font-weight: 700; }
+  .standalone a { color: var(--ink); overflow-wrap: anywhere; }
+  .privacy-text { padding: 36px 40px; }
+
+  .more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+  .other { display: flex; align-items: center; gap: 16px; padding: 14px 22px 14px 14px; text-decoration: none; color: var(--ink); }
+  .other img { border: 3px solid var(--ink); border-radius: 18px; }
+  .other b { display: block; font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; font-size: 26px; }
+  .other small { font-weight: 800; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+    .hero img { width: 160px; margin: 0 auto; }
+    .tags { justify-content: center; }
+    .privacy-head, .privacy-text { padding: 26px 20px; }
+  }
+</style>

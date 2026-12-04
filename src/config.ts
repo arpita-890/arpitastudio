@@ -3,15 +3,25 @@ export const CONTACT_EMAIL = 'REPLACE_WITH_CONTACT_EMAIL';
 export const PRIVACY_EMAIL = 'REPLACE_WITH_PRIVACY_EMAIL';
 
 export const SITE_URL = 'https://arpitastudio.com';
+export const DEVELOPER_NAME = 'Arpita Studio';
 
 export interface Game {
   slug: string;
   name: string;
   kind: string;
+  /** Short pitch, shown on the home page card. */
   description: string;
+  /** <title> of the app page. Keep it under ~60 characters. */
+  seoTitle: string;
+  /** Meta description of the app page. Keep it under ~155 characters. */
+  seoDescription: string;
+  /** Longer copy for the app page, one paragraph per entry. */
+  about: string[];
+  features: { title: string; text: string }[];
+  genre: string;
   icon: string;
   tags: string[];
-  playUrl: string;
+  packageId: string;
   /** Card background colour */
   bg: string;
 }
@@ -23,9 +33,23 @@ export const GAMES: Game[] = [
     kind: 'Brain teaser · Puzzle',
     description:
       'Every level hides a trick. The obvious answer is almost never right! Tap, drag, shake and think outside the box.',
+    seoTitle: 'Mind Twist: Tricky Brain Teaser Puzzle Game for Android',
+    seoDescription:
+      'Mind Twist is a free brain teaser puzzle game for Android. Every level hides a trick: tap, drag and shake your way past 12+ puzzle types and a daily puzzle.',
+    about: [
+      'Mind Twist is a brain teaser where the obvious answer is almost never the right one. Each level hides a trick, and finding it means tapping, dragging, tilting, shaking, and thinking outside the box.',
+      'Play a new daily puzzle, challenge your friends to beat your solutions, and open chests full of rewards as you go. Short levels make it perfect for a quick break, and the twists keep you guessing for hours.',
+    ],
+    features: [
+      { title: '12+ puzzle types', text: 'Logic, wordplay, hidden objects, physics tricks and more, so no two levels feel the same.' },
+      { title: 'Daily puzzle', text: 'A fresh brain teaser every day to keep your streak going.' },
+      { title: 'Friend challenges', text: 'Send a level to a friend and see who cracks it first.' },
+      { title: 'Chests and rewards', text: 'Earn chests as you play and unlock hints and goodies.' },
+    ],
+    genre: 'Puzzle',
     icon: '/assets/mind-twist.png',
     tags: ['🧩 12+ puzzle types', '📅 Daily puzzle', '⚔️ Friend challenges', '🎁 Chests'],
-    playUrl: 'https://play.google.com/store/apps/details?id=com.arpitamalik.mindtwist',
+    packageId: 'com.arpitamalik.mindtwist',
     bg: '#d9ceff',
   },
   {
@@ -34,9 +58,25 @@ export const GAMES: Game[] = [
     kind: 'Endless runner · Arcade',
     description:
       'A crazy desi runner! Zigzag through bazaars, monkey jungles and neon cities as Chai Wala, Dancing Aunty or Samosa Astronaut.',
+    seoTitle: 'ZigZag Zoom: Funny Desi Endless Runner Game for Android',
+    seoDescription:
+      'ZigZag Zoom is a free desi endless runner for Android. Zigzag through bazaars, monkey jungles and neon cities as Chai Wala, Dancing Aunty or Samosa Astronaut.',
+    about: [
+      'ZigZag Zoom is a crazy desi endless runner. Tap to zigzag through busy bazaars, monkey-filled jungles and glowing neon cities without falling off the path.',
+      'Run as Chai Wala, Dancing Aunty, Samosa Astronaut and more funny characters. Grab power-ups, spin the lucky wheel and collect daily rewards to unlock new runners and beat your high score.',
+    ],
+    features: [
+      { title: 'Funny runners', text: 'Unlock Chai Wala, Dancing Aunty, Samosa Astronaut and other desi heroes.' },
+      { title: 'Lucky spin', text: 'Spin the wheel for coins, power-ups and surprises.' },
+      { title: 'Daily rewards', text: 'Come back every day for bigger and better rewards.' },
+      { title: 'Power-ups', text: 'Shields, magnets and boosts help you go further than ever.' },
+    ],
+    genre: 'Arcade',
     icon: '/assets/zigzag-zoom.png',
     tags: ['🏃 Funny runners', '🎡 Lucky spin', '🎁 Daily rewards', '🛡️ Power-ups'],
-    playUrl: 'https://play.google.com/store/apps/details?id=com.arpitamalik.zigzagzoom',
+    packageId: 'com.arpitamalik.zigzagzoom',
     bg: '#ffd0b5',
   },
 ];
+
+export const playUrl = (game: Game) => `https://play.google.com/store/apps/details?id=${game.packageId}`;

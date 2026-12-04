@@ -6,9 +6,15 @@ interface Props {
   ogDescription?: string;
   ogImage?: string;
   robots?: string;
+  ogType?: string;
+  /** Favicon path; defaults to the studio icon. */
+  icon?: string;
+  /** Structured data (schema.org), emitted as JSON-LD. */
+  jsonLd?: object | object[];
 }
 
-const { title, description, ogTitle, ogDescription, ogImage, robots } = Astro.props;
+const { title, description, ogTitle, ogDescription, ogImage, robots, ogType = 'website', icon = '/assets/mind-twist.png', jsonLd } =
+  Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -25,8 +31,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={ogDescription ?? description} />
     {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
     <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Arpita Studio" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#fff6e5" />
-    <link rel="icon" type="image/png" href="/assets/mind-twist.png" />
+    <link rel="icon" type="image/png" href={icon} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

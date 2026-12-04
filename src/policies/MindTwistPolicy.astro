@@ -1,0 +1,216 @@
+---
+// The full Mind Twist Privacy Policy. Rendered both on /mind-twist/privacy-policy/ and at
+// the bottom of /mind-twist/, so the two can never disagree.
+import { DEVELOPER_NAME, GAMES, PRIVACY_EMAIL, SITE_URL, playUrl } from '../config';
+import { meta } from './mind-twist';
+
+const game = GAMES.find((g) => g.slug === 'mind-twist')!;
+const deletionMail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Mind Twist data deletion request')}`;
+const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
+---
+
+  <section id="about">
+    <h2>{n('about')}. About This Policy</h2>
+    <p>
+      Mind Twist is made and published on Google Play by <strong>{DEVELOPER_NAME}</strong> (“we”, “us”), an independent game
+      studio. We are responsible for how Mind Twist handles your information. Questions? Email
+      <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
+    </p>
+    <p>
+      Get the game on <a href={playUrl(game)} target="_blank" rel="noopener noreferrer">Google Play</a> or read more on the
+      <a href="/mind-twist/">Mind Twist page</a>.
+    </p>
+  </section>
+
+  <section id="at-a-glance">
+    <h2>{n('at-a-glance')}. Mind Twist at a Glance</h2>
+    <table>
+      <tbody>
+        <tr><th>Account or login</th><td>None. You never give us your name, email or phone number.</td></tr>
+        <tr><th>Where your progress lives</th><td>On your phone only.</td></tr>
+        <tr><th>Motion sensor</th><td>Read only during shake and tilt puzzles. Never stored or sent anywhere.</td></tr>
+        <tr><th>Contacts, photos, camera, mic, GPS</th><td>Never accessed.</td></tr>
+        <tr><th>Ads</th><td>Yes, from Google AdMob. Google collects device identifiers and usage data (see section {n('ads')}).</td></tr>
+        <tr><th>In-app purchases</th><td>None.</td></tr>
+        <tr><th>Do we sell data?</th><td>No.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="puzzles">
+    <h2>{n('puzzles')}. Puzzles, Sensors and Touch</h2>
+    <p>
+      Many Mind Twist levels are solved by moving your phone: shaking it, tilting it or turning it upside down. To detect
+      this, the game reads your phone's <strong>accelerometer and orientation sensors</strong> while a level is open.
+    </p>
+    <ul>
+      <li>Sensor readings are processed instantly on your phone to check your answer, then discarded.</li>
+      <li>They are never saved, never sent to us and never shared with advertisers.</li>
+      <li>Motion sensors need no Android permission and cannot reveal your location.</li>
+    </ul>
+    <p>Taps, drags and other touch gestures in puzzles are handled the same way: on your device, only to play the level.</p>
+  </section>
+
+  <section id="progress">
+    <h2>{n('progress')}. Progress, Daily Streaks and Chests</h2>
+    <p>To let you continue where you left off, Mind Twist saves this in the app's private storage on your phone:</p>
+    <ul>
+      <li>Levels completed and stars earned</li>
+      <li>Your daily puzzle streak and the date you last played</li>
+      <li>Chests, hints and other rewards you have collected</li>
+      <li>Sound, music and vibration settings</li>
+    </ul>
+    <p>
+      We do not upload this to our own servers. If you uninstall Mind Twist or clear its storage, it is deleted for good.
+      If you have Android backup turned on, Google may include it in your device backup under your Google Account settings.
+    </p>
+  </section>
+
+  <section id="challenges">
+    <h2>{n('challenges')}. Friend Challenges</h2>
+    <p>
+      When you challenge a friend, Mind Twist opens Android's standard share menu with a challenge message. <strong>You</strong>
+      choose the app (for example WhatsApp or SMS) and the person to send it to.
+    </p>
+    <ul>
+      <li>Mind Twist does not read your contacts or see who you sent the challenge to.</li>
+      <li>The message contains only the challenge (the level and your result), not your name or any identifier.</li>
+      <li>The app you share through handles the message under its own privacy policy.</li>
+    </ul>
+  </section>
+
+  <section id="ads">
+    <h2>{n('ads')}. Ads in Mind Twist</h2>
+    <p>
+      Mind Twist is free because it shows ads from <strong>Google AdMob</strong> (Google Mobile Ads SDK), for example between
+      levels, and optional rewarded ads you can choose to watch for a hint or an extra chest. Mind Twist itself does not
+      send your data to Google; the AdMob SDK inside the app collects it directly:
+    </p>
+    <table>
+      <thead><tr><th>Data</th><th>Why Google uses it</th></tr></thead>
+      <tbody>
+        <tr><td>Advertising ID or app set ID</td><td>Ad delivery, frequency capping, personalization (if allowed) and measurement</td></tr>
+        <tr><td>IP address (approximate location)</td><td>Showing ads relevant to your country or region; fraud prevention</td></tr>
+        <tr><td>Device and app info (model, Android version, language, app version)</td><td>Showing ads that work on your device</td></tr>
+        <tr><td>Ad interactions (views, taps, rewarded ad completions)</td><td>Measuring ads, granting your reward, detecting invalid clicks</td></tr>
+        <tr><td>Crash and performance diagnostics of the ads SDK</td><td>Keeping ads stable</td></tr>
+      </tbody>
+    </table>
+    <p>
+      See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>
+      and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+    </p>
+  </section>
+
+  <section id="consent">
+    <h2>{n('consent')}. Ad Consent and Your Controls</h2>
+    <p>
+      If you are in the European Economic Area, the UK or Switzerland, Mind Twist shows a consent form from Google's
+      <strong>User Messaging Platform</strong> before personalized ads are shown. If you are in a US state with a privacy law,
+      the same form lets you opt out of the sale or sharing of your data for targeted ads. You can reopen the form at any
+      time from the game's settings.
+    </p>
+    <p>On your phone you can also:</p>
+    <ul>
+      <li>Delete your advertising ID: <em>Settings › Privacy › Ads › Delete advertising ID</em> (Android 12+).</li>
+      <li>Opt out of personalized ads on older Android: <em>Settings › Google › Ads</em>.</li>
+      <li>Review Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>.</li>
+    </ul>
+    <p>You will still see ads after opting out, but they will not be personalized.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>{n('permissions')}. Permissions</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Internet, network state</td><td>Loading ads and checking you are online</td></tr>
+        <tr><td>Vibrate</td><td>Haptic feedback when you solve or miss a puzzle</td></tr>
+        <tr><td>Advertising ID (<code>AD_ID</code>)</td><td>Letting the AdMob SDK read the advertising ID</td></tr>
+      </tbody>
+    </table>
+    <p>Mind Twist asks for no other permission.</p>
+  </section>
+
+  <section id="sharing">
+    <h2>{n('sharing')}. Who Receives Data</h2>
+    <ul>
+      <li><strong>Google</strong> (AdMob, User Messaging Platform, Google Play services), as described above.</li>
+      <li><strong>Authorities</strong>, only if the law requires it or to protect people's safety.</li>
+      <li><strong>A new owner</strong>, if Mind Twist is ever sold; this policy would keep applying to data collected under it.</li>
+    </ul>
+    <p>Nobody else. We do not sell your data or give it to data brokers.</p>
+  </section>
+
+  <section id="security">
+    <h2>{n('security')}. Security</h2>
+    <p>
+      Everything Mind Twist sends over the internet is encrypted in transit with HTTPS (TLS). Saved progress sits in the
+      app's private storage, which Android keeps away from other apps.
+    </p>
+  </section>
+
+  <section id="deletion">
+    <h2>{n('deletion')}. Keeping and Deleting Data</h2>
+    <ul>
+      <li><strong>Game progress:</strong> kept until you uninstall Mind Twist or clear its data in <em>Settings › Apps › Mind Twist › Storage</em>.</li>
+      <li><strong>Ad data held by Google:</strong> kept under Google's <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener noreferrer">retention policy</a>; deleting or resetting your advertising ID unlinks it from your device.</li>
+      <li><strong>Emails to us:</strong> kept only as long as needed to answer you.</li>
+    </ul>
+    <p>
+      To ask us to delete anything we hold about you, email <a href={deletionMail}>{PRIVACY_EMAIL}</a> with the subject
+      “Mind Twist data deletion request”. We reply within 30 days.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2>{n('rights')}. Your Rights</h2>
+    <p>
+      Depending on where you live (for example under the GDPR, UK GDPR, India's Digital Personal Data Protection Act 2023
+      or the CCPA/CPRA), you can ask to access, correct, delete or export your personal data, object to or restrict its
+      use, withdraw consent, and complain to your data protection authority. Email us to use these rights; using them will
+      never affect your game.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2>{n('children')}. Children</h2>
+    <p>
+      Mind Twist is a brain teaser for teens and adults aged 13 and over. It is not directed at children under 13 and we do
+      not knowingly collect their personal information. If you think a child under 13 has given us personal information,
+      email us and we will delete it.
+    </p>
+  </section>
+
+  <section id="google-play">
+    <h2>{n('google-play')}. Google Play Compliance</h2>
+    <p>
+      Mind Twist is published on Google Play and follows the
+      <a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">Google Play User Data policy</a>:
+    </p>
+    <ul>
+      <li>This policy names the developer, gives a privacy contact, and lists all data the app accesses, collects, uses and shares.</li>
+      <li>The <strong>Data safety</strong> section of Mind Twist's Play Store listing matches this policy.</li>
+      <li>Motion sensor data is used only for gameplay and never leaves your device.</li>
+      <li>The advertising ID is used only for ads and analytics, is not linked to personal information, and respects your choice to reset or delete it.</li>
+      <li>Ads follow the <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob program policies</a> and Google's <a href="https://www.google.com/about/company/user-consent-policy/" target="_blank" rel="noopener noreferrer">EU User Consent Policy</a>.</li>
+      <li>Data in transit is encrypted and you can request deletion at any time.</li>
+    </ul>
+  </section>
+
+  <section id="updates">
+    <h2>{n('updates')}. Updates to This Policy</h2>
+    <p>
+      If Mind Twist adds features that change how data is handled, for example online leaderboards, we will update this
+      page and the “Last updated” date first, and announce important changes in the game or its Play Store listing.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>{n('contact')}. Contact</h2>
+    <div class="contact-card">
+      <p><strong>{DEVELOPER_NAME}</strong>, developer of Mind Twist</p>
+      <p><strong>Email:</strong> <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></p>
+      <p><strong>Website:</strong> <a href={`${SITE_URL}/mind-twist/`}>{SITE_URL}/mind-twist/</a></p>
+    </div>
+  </section>

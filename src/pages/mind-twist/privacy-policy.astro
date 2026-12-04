@@ -1,0 +1,48 @@
+---
+import PolicyLayout from '../../layouts/PolicyLayout.astro';
+import Policy from '../../policies/MindTwistPolicy.astro';
+import { meta } from '../../policies/mind-twist';
+import { DEVELOPER_NAME, GAMES, SITE_URL } from '../../config';
+
+const game = GAMES.find((g) => g.slug === 'mind-twist')!;
+const pageUrl = `${SITE_URL}/mind-twist/privacy-policy/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Mind Twist Privacy Policy',
+  url: pageUrl,
+  about: { '@type': 'MobileApplication', name: 'Mind Twist', url: `${SITE_URL}/mind-twist/`, operatingSystem: 'Android' },
+  publisher: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Arpita Studio', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Mind Twist', item: `${SITE_URL}/mind-twist/` },
+      { '@type': 'ListItem', position: 3, name: 'Privacy Policy', item: pageUrl },
+    ],
+  },
+};
+---
+
+<PolicyLayout
+  title={meta.title}
+  description={meta.description}
+  heading={meta.heading}
+  intro={meta.intro}
+  effectiveDate={meta.effectiveDate}
+  lastUpdated={meta.lastUpdated}
+  toc={meta.toc}
+  backHref="/mind-twist/"
+  backLabel="← Back to Mind Twist"
+  icon={game.icon}
+  heroBg={game.bg}
+  jsonLd={jsonLd}
+>
+  <Fragment slot="notice">
+    This policy applies only to the <strong>Mind Twist</strong> Android app (package <code>{game.packageId}</code>). Our
+    other games have their own policies, and our website is covered by the <a href="/privacy-policy/">Arpita Studio Privacy Policy</a>.
+  </Fragment>
+
+  <Policy />
+</PolicyLayout>

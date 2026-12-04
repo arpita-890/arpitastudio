@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import GameCard from '../components/GameCard.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { CONTACT_EMAIL, GAMES } from '../config';
 
 const marqueeItems = [...GAMES.map((g) => g.name.toUpperCase()), 'FREE TO PLAY', 'MADE IN INDIA'];
@@ -16,12 +18,7 @@ const marqueeText = `${marqueeLoop}${marqueeLoop}★ `;
   ogDescription="Brain-bending puzzles and laugh-out-loud runners, made in India. Free on Google Play."
   ogImage="/assets/zigzag-zoom.png"
 >
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="/">Arpita <span>Studio</span></a>
-      <div><a class="l" href="#games">Games</a><a class="l" href="#contact">Contact</a></div>
-    </div>
-  </nav>
+  <SiteNav />
 
   <header class="wrap hero">
     <div>
@@ -50,21 +47,16 @@ const marqueeText = `${marqueeLoop}${marqueeLoop}★ `;
     <a class="btn" href={`mailto:${CONTACT_EMAIL}`}>✉️ Email us</a>
   </section>
 
-  <footer>© {new Date().getFullYear()} Arpita Studio · <a href="/privacy-policy/">Privacy Policy</a></footer>
+  <SiteFooter />
 </Base>
 
 <style is:global>
   body { font-size: 18px; line-height: 1.6; }
-  h1, h2, h3, .logo { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; margin: 0; line-height: 1.05; }
+  h1, h2, h3 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; margin: 0; line-height: 1.05; }
 </style>
 
 <style>
   .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-  .logo { font-size: 30px; text-decoration: none; color: var(--ink); }
-  .logo span { color: var(--pink); }
-  nav a.l { font-weight: 900; color: var(--ink); text-decoration: none; margin-left: 24px; }
 
   .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 50px 0 80px; }
   .sticker { display: inline-block; background: var(--mint); padding: 6px 16px; font-weight: 900; border: 3px solid var(--ink); border-radius: 99px; transform: rotate(-3deg); }
@@ -89,8 +81,6 @@ const marqueeText = `${marqueeLoop}${marqueeLoop}★ `;
   .contact { text-align: center; background: var(--yellow); padding: 60px 30px; margin: 40px auto 60px; }
   .contact h2 { font-size: 56px; margin-bottom: 10px; }
   .contact .btn { background: var(--pink); color: #fff; }
-  footer { text-align: center; padding: 0 0 40px; font-weight: 800; }
-  footer a { color: var(--ink); }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; text-align: center; }
@@ -98,6 +88,5 @@ const marqueeText = `${marqueeLoop}${marqueeLoop}★ `;
     .stack { height: 340px; max-width: 400px; margin: 0 auto; width: 100%; }
     .stack img { width: 180px; }
     .hero .btn.w { margin: 12px 0 0; }
-    nav a.l { display: none; }
   }
 </style>

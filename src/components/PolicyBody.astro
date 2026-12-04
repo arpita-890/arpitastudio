@@ -1,0 +1,25 @@
+---
+// Styles for privacy policy text, wherever it is shown: on a policy page or
+// at the bottom of an app page.
+---
+
+<div class="policy-body"><slot /></div>
+
+<style is:global>
+  .policy-body section { padding: 0 0 24px; margin: 0 0 24px; border-bottom: 3px dashed #eadcc0; scroll-margin-top: 20px; }
+  .policy-body section:last-child { border: 0; margin: 0; padding: 0; }
+  .policy-body h2 { font-family: "Lilita One", sans-serif; font-weight: 400; line-height: 1.1; font-size: 28px; margin: 0 0 10px; }
+  .policy-body h3 { font-family: Nunito, system-ui, sans-serif; font-size: 17px; margin: 18px 0 6px; font-weight: 900; }
+  .policy-body p { margin: 0 0 12px; }
+  .policy-body ul { padding-left: 22px; }
+  .policy-body li { margin: 5px 0; }
+  .policy-body a { color: var(--ink); font-weight: 800; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .policy-body a:hover { color: var(--pink); }
+  .policy-body table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; }
+  .policy-body th, .policy-body td { text-align: left; padding: 8px 10px; border: 2px solid var(--ink); vertical-align: top; }
+  .policy-body th { background: var(--cream); }
+  .policy-body .sdk { border: 3px solid var(--ink); border-radius: 16px; padding: 4px 18px 8px; margin: 16px 0; }
+  .policy-body .sdk p { margin: 6px 0; }
+  .policy-body .contact-card { background: #ffd0b5; border: 3px solid var(--ink); border-radius: 16px; padding: 18px; }
+  .policy-body .contact-card p { margin: 4px 0; }
+</style>

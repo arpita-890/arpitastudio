@@ -1,0 +1,21 @@
+---
+import { GAMES } from '../config';
+---
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="logo" href="/">Arpita <span>Studio</span></a>
+    <div>
+      {GAMES.map((g) => <a class="l" href={`/${g.slug}/`}>{g.name}</a>)}
+      <a class="l" href="/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  .logo { font-family: "Lilita One", system-ui, sans-serif; font-size: 30px; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--pink); }
+  a.l { font-weight: 900; color: var(--ink); text-decoration: none; margin-left: 24px; }
+  @media (max-width: 860px) { a.l { display: none; } }
+</style>
