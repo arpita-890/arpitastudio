@@ -1,0 +1,68 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  robots?: string;
+}
+
+const { title, description, ogTitle, ogDescription, ogImage, robots } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#fff6e5" />
+    <link rel="icon" type="image/png" href="/assets/mind-twist.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --cream: #fff6e5;
+    --ink: #1f1b3a;
+    --yellow: #ffd23f;
+    --pink: #ff5c9a;
+    --purple: #7c5cff;
+    --orange: #ff8a3d;
+    --mint: #3ddc97;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Nunito, system-ui, sans-serif;
+    background-image: radial-gradient(#f2d9a8 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .box { border: 4px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; font-weight: 900; text-decoration: none; color: var(--ink);
+    border: 4px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--ink); }
+</style>

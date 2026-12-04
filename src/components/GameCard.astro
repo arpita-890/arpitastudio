@@ -1,0 +1,39 @@
+---
+import type { Game } from '../config';
+import PlayBadge from './PlayBadge.astro';
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+---
+
+<article class="card box" id={game.slug} style={`background: ${game.bg}`}>
+  <img src={game.icon} alt={`${game.name} icon`} width="260" height="260" loading="lazy" />
+  <div>
+    <span class="kind">{game.kind}</span>
+    <h3>{game.name}</h3>
+    <p>{game.description}</p>
+    <ul class="tags">
+      {game.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    <PlayBadge href={game.playUrl} />
+  </div>
+</article>
+
+<style>
+  .card { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 40px; margin-bottom: 50px; align-items: center; }
+  .card img { width: 100%; height: auto; border: 4px solid var(--ink); border-radius: 48px; box-shadow: 8px 8px 0 var(--ink); }
+  h3 { font-size: 52px; }
+  .kind { font-weight: 900; color: var(--pink); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+  p { font-size: 19px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+  .tags li { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 5px 12px; font-weight: 900; font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .card { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+    h3 { font-size: 42px; }
+    .card img { width: 160px; margin: 0 auto; }
+    .tags { justify-content: center; }
+  }
+</style>
