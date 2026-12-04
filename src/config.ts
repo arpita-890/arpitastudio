@@ -1,6 +1,6 @@
-// Replace these placeholders with real addresses before going live.
-export const CONTACT_EMAIL = 'REPLACE_WITH_CONTACT_EMAIL';
-export const PRIVACY_EMAIL = 'REPLACE_WITH_PRIVACY_EMAIL';
+// One public inbox for general contact and privacy requests.
+export const CONTACT_EMAIL = 'arpitastudio.help@gmail.com';
+export const PRIVACY_EMAIL = CONTACT_EMAIL;
 
 export const SITE_URL = 'https://arpitastudio.com';
 export const DEVELOPER_NAME = 'Arpita Studio';
