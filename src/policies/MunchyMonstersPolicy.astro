@@ -1,0 +1,229 @@
+---
+// The full Munchy Monsters Privacy Policy. Rendered both on /munchy-monsters/privacy-policy/ and at
+// the bottom of /munchy-monsters/, so the two can never disagree.
+import { DEVELOPER_NAME, GAMES, PRIVACY_EMAIL, SITE_URL, playUrl } from '../config';
+import { meta } from './munchy-monsters';
+
+const game = GAMES.find((g) => g.slug === 'munchy-monsters')!;
+const deletionMail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Munchy Monsters data deletion request')}`;
+const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
+---
+
+  <section id="who">
+    <h2>{n('who')}. Who Runs Munchy Monsters</h2>
+    <p>
+      Munchy Monsters is developed and published on Google Play by <strong>{DEVELOPER_NAME}</strong> (“we”, “us”). We decide
+      how the game handles data and we answer for it. Privacy contact: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
+    </p>
+    <p>
+      Store listing: <a href={playUrl(game)} target="_blank" rel="noopener noreferrer">Munchy Monsters on Google Play</a>.
+      Game page: <a href="/munchy-monsters/">{SITE_URL}/munchy-monsters/</a>.
+    </p>
+  </section>
+
+  <section id="short-version">
+    <h2>{n('short-version')}. The Short Version</h2>
+    <ul>
+      <li>No account, no login, no profile. Just open the game and start matching.</li>
+      <li>Your levels, stars, boosters and settings are saved <strong>on your phone</strong>, not on our servers.</li>
+      <li>The game is free and shows ads from <strong>Google AdMob</strong>. Google collects device identifiers and ad activity to serve them.</li>
+      <li>You can buy optional items in the game. Payments are handled entirely by <strong>Google Play</strong>; we never see your card or bank details.</li>
+      <li>We never sell your data.</li>
+    </ul>
+  </section>
+
+  <section id="progress">
+    <h2>{n('progress')}. Levels, Progress and Boosters</h2>
+    <p>Everything that makes up your game is stored in Munchy Monsters' private storage on your device:</p>
+    <ul>
+      <li>Levels completed, stars and best scores</li>
+      <li>Boosters, coins and other in-game items you own</li>
+      <li>Lives and the time your next life is ready, using your phone's clock</li>
+      <li>Sound, music and vibration settings</li>
+    </ul>
+    <p>
+      None of this is sent to us. There are no online leaderboards, so your scores are never published. Uninstalling the
+      game or clearing its storage resets it; Android's own backup, if you use it, may restore it under your Google Account
+      settings.
+    </p>
+  </section>
+
+  <section id="purchases">
+    <h2>{n('purchases')}. In-App Purchases</h2>
+    <p>
+      Munchy Monsters offers optional in-app purchases, such as boosters, coins or extra moves. Purchases are made through
+      <strong>Google Play Billing</strong>:
+    </p>
+    <ul>
+      <li>Google Play takes the payment. Your name, email, card and billing details go to Google, not to us.</li>
+      <li>The game receives only what it needs to deliver your item: which product you bought and a purchase token that Google Play uses to confirm the purchase is genuine.</li>
+      <li>Your purchased items are recorded on your device. To restore purchases after reinstalling, sign in to the same Google Play account.</li>
+      <li>Google handles purchase data under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">Google Play Terms of Service</a>.</li>
+    </ul>
+    <p>
+      Refunds are handled by Google Play under its <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">refund policy</a>.
+      You can require authentication for purchases in the Play Store app under <em>Settings › Authentication</em>.
+    </p>
+  </section>
+
+  <section id="ads">
+    <h2>{n('ads')}. Ads in Munchy Monsters</h2>
+    <p>
+      The game may show a full-screen ad between some levels and a banner on some menus. Some buttons offer an extra life,
+      extra moves or a free booster if you watch a short video ad. These rewarded ads are <strong>optional</strong>: if you do
+      not tap the button, no rewarded ad plays. When you finish one, Google AdMob tells the game it was completed so it can
+      give you your reward; the game learns nothing else about you.
+    </p>
+  </section>
+
+  <section id="admob">
+    <h2>{n('admob')}. What Google AdMob Collects</h2>
+    <p>
+      The Google Mobile Ads SDK built into Munchy Monsters collects the following directly from your device. {DEVELOPER_NAME}
+      does not receive it in a form that identifies you.
+    </p>
+    <div class="sdk">
+      <h3>Google Mobile Ads SDK (AdMob), by Google LLC</h3>
+      <ul>
+        <li><strong>Device or other IDs:</strong> advertising ID, app set ID</li>
+        <li><strong>Approximate location:</strong> derived from IP address</li>
+        <li><strong>App activity:</strong> ad impressions, taps, rewarded-ad completions</li>
+        <li><strong>App info and performance:</strong> device model, Android version, language, app version, crash logs and diagnostics</li>
+      </ul>
+      <p>
+        <strong>Used for:</strong> serving and measuring ads, limiting how often you see the same ad, personalizing ads
+        where you allowed it, and preventing fraud.
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+      </p>
+    </div>
+    <div class="sdk">
+      <h3>Google User Messaging Platform, by Google LLC</h3>
+      <p>Shows the ad-consent form where the law requires it and stores your choice on your device.</p>
+    </div>
+    <div class="sdk">
+      <h3>Google Play Billing Library, by Google LLC</h3>
+      <p>Connects the game to Google Play to show prices, process purchases and confirm them, as described in section {n('purchases')}.</p>
+    </div>
+    <p>
+      More on Google's practices: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>.
+    </p>
+  </section>
+
+  <section id="choices">
+    <h2>{n('choices')}. Your Ad Choices</h2>
+    <ul>
+      <li><strong>EEA, UK and Switzerland:</strong> you are asked for consent before personalized ads, and can change your answer from the game's settings.</li>
+      <li><strong>US states with privacy laws:</strong> you can opt out of the sale or sharing of your data for targeted advertising from the same settings option.</li>
+      <li><strong>Anywhere:</strong> delete your advertising ID in <em>Settings › Privacy › Ads</em> (Android 12+) or opt out in <em>Settings › Google › Ads</em> on older phones, and manage Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>.</li>
+    </ul>
+    <p>Opting out does not remove ads; it makes them non-personalized.</p>
+  </section>
+
+  <section id="permissions">
+    <h2>{n('permissions')}. Permissions</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Internet, network state</td><td>Loading ads and connecting to Google Play for purchases</td></tr>
+        <tr><td>Google Play Billing (<code>BILLING</code>)</td><td>Making in-app purchases through Google Play</td></tr>
+        <tr><td>Vibrate</td><td>A buzz on big combos and level wins</td></tr>
+        <tr><td>Advertising ID (<code>AD_ID</code>)</td><td>Letting the AdMob SDK read the advertising ID</td></tr>
+      </tbody>
+    </table>
+    <p>Munchy Monsters asks for no other permission.</p>
+  </section>
+
+  <section id="not-collected">
+    <h2>{n('not-collected')}. What We Never Collect</h2>
+    <p>
+      Munchy Monsters does not ask for or access your name, email, phone number, contacts, photos, files, camera,
+      microphone, SMS, call logs or precise GPS location, and we never receive your payment details.
+    </p>
+  </section>
+
+  <section id="recipients">
+    <h2>{n('recipients')}. Who Gets Data</h2>
+    <ul>
+      <li><strong>Google</strong>, through AdMob, the User Messaging Platform, Google Play Billing and Google Play services, for the purposes above.</li>
+      <li><strong>Law enforcement or courts</strong>, only where legally required or to protect someone's safety.</li>
+      <li><strong>A buyer of the game</strong>, if Munchy Monsters is ever transferred, bound by this policy.</li>
+    </ul>
+    <p>We do not sell, rent or trade your data.</p>
+  </section>
+
+  <section id="protection">
+    <h2>{n('protection')}. Protection</h2>
+    <p>
+      Network traffic from Munchy Monsters, including ad requests and purchase checks, is encrypted in transit (HTTPS/TLS).
+      Game data is kept in storage that Android reserves for this app alone.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>{n('retention')}. Retention and Deletion</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Kept for</th><th>How to delete</th></tr></thead>
+      <tbody>
+        <tr><td>Levels, stars, boosters, settings</td><td>Until you remove them</td><td>Uninstall, or <em>Settings › Apps › Munchy Monsters › Storage › Clear storage</em></td></tr>
+        <tr><td>Purchase records held by Google Play</td><td>Per Google's <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener noreferrer">retention policy</a></td><td>Through your <a href="https://myaccount.google.com/" target="_blank" rel="noopener noreferrer">Google Account</a></td></tr>
+        <tr><td>Ad data held by Google</td><td>Per Google's <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener noreferrer">retention policy</a></td><td>Delete or reset your advertising ID</td></tr>
+        <tr><td>Emails you send us</td><td>Until your request is handled</td><td>Ask us by email</td></tr>
+      </tbody>
+    </table>
+    <p>
+      For any deletion request, email <a href={deletionMail}>{PRIVACY_EMAIL}</a> with the subject “Munchy Monsters data
+      deletion request”. We act on it within 30 days.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2>{n('rights')}. Your Rights</h2>
+    <p>
+      Under laws such as the GDPR, UK GDPR, India's Digital Personal Data Protection Act 2023 and the CCPA/CPRA, you may be
+      able to access, correct, delete or port your data, object to or restrict processing, withdraw consent and complain to
+      a regulator. Email us and we will help. Exercising a right never changes your game.
+    </p>
+  </section>
+
+  <section id="age">
+    <h2>{n('age')}. Age Rating and Children</h2>
+    <p>
+      Munchy Monsters is made for players aged 13 and over and is not directed at children under 13. We do not knowingly
+      collect personal information from children under 13. If you believe a child has, contact us and we will delete it.
+      Parents can control purchases with Google Play's
+      <a href="https://support.google.com/googleplay/answer/1075738" target="_blank" rel="noopener noreferrer">parental controls</a>.
+    </p>
+  </section>
+
+  <section id="play-policy">
+    <h2>{n('play-policy')}. Google Play Policies</h2>
+    <p>
+      Munchy Monsters follows the <a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener noreferrer">Google Play User Data policy</a>. That means:
+    </p>
+    <ul>
+      <li>This page identifies the developer, gives a privacy contact, and describes all data accessed, collected, used and shared.</li>
+      <li>The <strong>Data safety</strong> section on Munchy Monsters' Play Store listing matches this page.</li>
+      <li>All in-app purchases of digital items use <a href="https://support.google.com/googleplay/android-developer/answer/9858738" target="_blank" rel="noopener noreferrer">Google Play's billing system</a>.</li>
+      <li>Rewarded ads are opt-in and clearly labelled, following the <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">AdMob program policies</a>.</li>
+      <li>The advertising ID is never linked to personal information and your reset or delete choice is respected.</li>
+      <li>Consent is collected as required by Google's <a href="https://www.google.com/about/company/user-consent-policy/" target="_blank" rel="noopener noreferrer">EU User Consent Policy</a>.</li>
+      <li>Data is encrypted in transit and deletion can be requested at any time.</li>
+    </ul>
+  </section>
+
+  <section id="changes">
+    <h2>{n('changes')}. Changes</h2>
+    <p>
+      New features (for example online leaderboards or cloud save) could change how data is handled. If that happens, this
+      page is updated first with a new “Last updated” date, and big changes are announced in the game.
+    </p>
+  </section>
+
+  <section id="reach-us">
+    <h2>{n('reach-us')}. Reach Us</h2>
+    <div class="contact-card">
+      <p><strong>{DEVELOPER_NAME}</strong>, developer of Munchy Monsters</p>
+      <p><strong>Email:</strong> <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></p>
+      <p><strong>Website:</strong> <a href={`${SITE_URL}/munchy-monsters/`}>{SITE_URL}/munchy-monsters/</a></p>
+    </div>
+  </section>

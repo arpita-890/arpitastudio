@@ -77,6 +77,31 @@ export const GAMES: Game[] = [
     packageId: 'com.arpitamalik.zigzagzoom',
     bg: '#ffd0b5',
   },
+  {
+    slug: 'munchy-monsters',
+    name: 'Munchy Monsters',
+    kind: 'Match-3 · Puzzle',
+    description:
+      'Hungry monsters want snacks! Swap and match tasty treats, set off sweet combos and feed the monsters to clear every level.',
+    seoTitle: 'Munchy Monsters: Match-3 Monster Puzzle Game for Android',
+    seoDescription:
+      'Munchy Monsters is a free match-3 puzzle game for Android. Swap and match tasty treats, trigger combos and boosters, and feed hungry monsters to beat levels.',
+    about: [
+      'Munchy Monsters is a match-3 puzzle game full of hungry monsters. Swap neighbouring treats to line up three or more of a kind, and watch the monsters gobble them up.',
+      'Plan your moves to set off big combos and special pieces, use boosters when a level gets tricky, and work your way through a growing map of colourful, snack-packed levels.',
+    ],
+    features: [
+      { title: 'Match-3 levels', text: 'Swap and match treats to complete goals in a growing map of puzzles.' },
+      { title: 'Sweet combos', text: 'Match four or five in a row to make special pieces that clear whole rows and colours.' },
+      { title: 'Boosters', text: 'Handy boosters help you past the trickiest levels.' },
+      { title: 'Hungry monsters', text: 'Cute, greedy monsters cheer you on and munch every match you make.' },
+    ],
+    genre: 'Puzzle',
+    icon: '/assets/munchy-monsters.png',
+    tags: ['🍬 Match-3 puzzles', '💥 Sweet combos', '🚀 Boosters', '👾 Hungry monsters'],
+    packageId: 'com.arpitamalik.munchymonsters',
+    bg: '#c6f0c2',
+  },
 ];
 
 export const playUrl = (game: Game) => `https://play.google.com/store/apps/details?id=${game.packageId}`;

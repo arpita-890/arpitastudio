@@ -5,9 +5,12 @@ import MindTwistPolicy from './MindTwistPolicy.astro';
 import { meta as mindTwist } from './mind-twist';
 import ZigZagZoomPolicy from './ZigZagZoomPolicy.astro';
 import { meta as zigZagZoom } from './zigzag-zoom';
+import MunchyMonstersPolicy from './MunchyMonstersPolicy.astro';
+import { meta as munchyMonsters } from './munchy-monsters';
 import type { PolicyMeta } from './types';
 
 export const POLICIES: Record<string, PolicyMeta & { Body: any }> = {
   'mind-twist': { ...mindTwist, Body: MindTwistPolicy },
   'zigzag-zoom': { ...zigZagZoom, Body: ZigZagZoomPolicy },
+  'munchy-monsters': { ...munchyMonsters, Body: MunchyMonstersPolicy },
 };
