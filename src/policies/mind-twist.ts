@@ -9,7 +9,7 @@ export const meta: PolicyMeta = {
   heading: "Mind Twist Privacy Policy",
   intro: "Mind Twist is a brain teaser that asks you to tap, drag, tilt and shake your phone. This policy explains what that means for your data, what our ad partner Google collects, and how to stay in control.",
   effectiveDate: "4 December 2026",
-  lastUpdated: "4 December 2026",
+  lastUpdated: "16 December 2026",
   toc: [
     { id: 'about', label: 'About this policy' },
     { id: 'at-a-glance', label: 'Mind Twist at a glance' },

@@ -26,11 +26,11 @@ const toc = [
   heading="Privacy Policy"
   intro="This Privacy Policy explains how Arpita Studio handles information when you visit our website, contact us, or use our applications, games and digital products."
   effectiveDate="2 December 2026"
-  lastUpdated="4 December 2026"
+  lastUpdated="16 December 2026"
   toc={toc}
 >
   <Fragment slot="notice">
-    <strong>Important:</strong> Each Arpita Studio app has its own privacy policy that lists exactly what that app collects:
+    <strong>Important:</strong> Each Arpita Studio app has its own privacy policy that explains that app's data practices:
     {GAMES.map((g, i) => (<>{i > 0 && ', '}<a href={`/${g.slug}/privacy-policy/`}>{g.name} Privacy Policy</a></>))}.
     This page covers our website and the practices shared by all our products.
   </Fragment>
@@ -43,7 +43,7 @@ const toc = [
 
         <section id="scope">
           <h2>2. Scope of This Policy</h2>
-          <p>This policy applies to information processed through our website, including contact forms, and through Arpita Studio apps, games and digital products that link to this policy.</p>
+          <p>This policy applies to information processed through our website, including any contact form we may offer, and through Arpita Studio apps, games and digital products that link to this policy.</p>
           <p>A particular product may have additional notices explaining its own features and data practices. If a product-specific notice conflicts with this general policy for that product, the product-specific notice will explain the relevant practice.</p>
         </section>
 
@@ -52,7 +52,7 @@ const toc = [
           <p>The information collected depends on how you interact with the relevant website or product. We do not intend to collect every category listed below in every product.</p>
           <h3>Information you provide</h3>
           <ul>
-            <li><strong>Contact details:</strong> such as your name, email address and the contents of a message when you submit a website contact form or email us.</li>
+            <li><strong>Contact details:</strong> such as your name, email address and the contents of a message when you email us or use a website contact form, where one is available.</li>
             <li><strong>Support information:</strong> information you choose to provide when reporting a problem or requesting assistance.</li>
             <li><strong>Other information:</strong> details you voluntarily submit through a feature that specifically requests them.</li>
           </ul>
@@ -74,7 +74,7 @@ const toc = [
             <li>Display, measure and limit advertising, including advertisements delivered by third-party providers.</li>
             <li>Meet legal obligations and enforce applicable terms.</li>
           </ul>
-          <p>We do not use contact-form information for unrelated marketing unless you have agreed to that use or it is otherwise permitted by applicable law.</p>
+          <p>We do not use information you send us when contacting us for unrelated marketing unless you have agreed to that use or it is otherwise permitted by applicable law.</p>
         </section>
 
         <section id="ads">
@@ -82,22 +82,37 @@ const toc = [
           <p>Some of our mobile apps or games may display advertisements provided by Google AdMob. AdMob and its related services may process information such as advertising IDs or other device identifiers, IP address, app interactions, diagnostic information and information about ad views or interactions. The exact information depends on the SDK version, configuration, region, consent choices and ad features used.</p>
           <p>This information may be used by Google and its advertising partners to provide, measure, limit, personalize or protect advertising and to detect invalid activity. Personalized advertising availability and controls depend on the user's location, settings and applicable requirements.</p>
           <p>For more information, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</p>
-          <p>You can review or change advertising settings through your device and Google's available ad controls. Where required, we provide appropriate disclosures and consent choices before relevant data processing. You can also use app or device settings to limit or reset advertising identifiers where supported.</p>
+          <p>You can review or change advertising settings through your device and Google's available ad controls. Where an app includes consent or privacy controls, you can use them to make or change your choices; each app's own privacy policy says what it offers. You can also use app or device settings to limit or reset advertising identifiers where supported.</p>
         </section>
 
         <section id="analytics">
           <h2>6. Analytics, Cookies and Similar Technologies</h2>
           <p>We may use analytics tools on our website to understand traffic, page performance and visitor interactions. Depending on the tool and configuration, these services may use cookies, local storage, pixels or similar technologies and process technical or usage information.</p>
-          <p>If Google Analytics is enabled, Google may collect information such as session statistics, browser and device information, approximate geographic information and identifiers stored in cookies. Learn more at <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer">Google Analytics data collection</a>.</p>
+          <p>Our website does not currently include Google Analytics. If we enable it in the future, Google may collect information such as session statistics, browser and device information, approximate geographic information and identifiers stored in cookies. Learn more at <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer">Google Analytics data collection</a>.</p>
           <p>You can manage cookies through your browser settings. Blocking some cookies may affect website functionality. Where applicable law requires consent for non-essential cookies or analytics, we will provide an appropriate consent mechanism.</p>
-          <p><strong>Publisher note:</strong> Keep this section only for analytics tools actually installed on your website. Add the names of any other analytics providers you use.</p>
+          <h3>Google Fonts</h3>
+          <p>Our website loads its fonts from Google Fonts, a service provided by Google. When you open a page, your browser may request font files from Google's servers, and Google receives your IP address and related technical information, such as the web address requested, your browser type and the referring site. Google says it uses the IP address to respond to the request and for security, and that the Google Fonts API does not set or log cookies. Learn more at <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Google Fonts privacy and data collection</a>.</p>
+          <h3>Mobile App Analytics and Diagnostics</h3>
+          <p>Some of our mobile apps and games include the Google Mobile Ads SDK, which is used to show advertisements through Google AdMob. In those apps, the SDK may collect the following information and share it with Google:</p>
+          <ul>
+            <li><strong>App activity:</strong> app launches, taps, app feature interactions and interactions with advertisements.</li>
+            <li><strong>Diagnostics and performance:</strong> crash logs, app launch time, hang rate and energy usage.</li>
+            <li><strong>Device identifiers:</strong> Android Advertising ID, App Set ID and, where applicable, identifiers associated with accounts signed in on the device.</li>
+          </ul>
+          <p>This information may be processed for the following purposes:</p>
+          <ul>
+            <li><strong>Analytics:</strong> understanding how apps and advertisements are used and how they perform.</li>
+            <li><strong>Advertising or marketing:</strong> displaying, personalizing where permitted, and measuring advertisements.</li>
+            <li><strong>Fraud prevention, security and compliance:</strong> detecting invalid or fraudulent activity, protecting our services and meeting legal obligations.</li>
+          </ul>
+          <p>The information actually collected depends on the Google Mobile Ads SDK version, the app's configuration, the features enabled and any applicable consent choices. Not every app collects every type of information listed here, and apps that do not include this SDK do not collect information through it. See <a href="#ads">Advertising and Google AdMob</a> and each app's own privacy policy for more details.</p>
         </section>
 
         <section id="sharing">
           <h2>7. How Information May Be Shared</h2>
           <p>We do not sell your personal information for money. We may share or allow processing of information in the following limited circumstances:</p>
           <ul>
-            <li><strong>Service providers:</strong> hosting, website form processing, analytics, customer support, security and infrastructure providers that help operate our services.</li>
+            <li><strong>Service providers:</strong> hosting, customer support, security and infrastructure providers that help operate our services, and website form processing or analytics providers if we use them.</li>
             <li><strong>Advertising partners:</strong> Google AdMob and relevant partners when advertisements are used in an app.</li>
             <li><strong>Legal and safety reasons:</strong> where disclosure is required by law, legal process, or reasonably necessary to protect rights, safety, security or prevent fraud.</li>
             <li><strong>Business changes:</strong> if a product or business is transferred or reorganized, subject to appropriate safeguards and applicable law.</li>
@@ -108,7 +123,7 @@ const toc = [
         <section id="retention">
           <h2>8. Data Retention and Deletion</h2>
           <p>We keep personal information only for as long as reasonably necessary for the purpose for which it was collected, including responding to requests, providing a service, maintaining security, resolving disputes and meeting legal obligations.</p>
-          <p>Contact-form messages are retained for as long as needed to handle the request and maintain appropriate business records, then deleted or securely disposed of when no longer required. Analytics and advertising providers may retain information according to their own retention policies and settings.</p>
+          <p>Messages you send us are retained for as long as needed to handle the request and maintain appropriate business records, then deleted or securely disposed of when no longer required. Analytics and advertising providers may retain information according to their own retention policies and settings.</p>
           <p>You may request deletion of information you have provided by contacting us at the address below. We will review and respond to valid requests in accordance with applicable law. Some information may need to be retained where legally required or for legitimate security and record-keeping purposes.</p>
           <p>If an app allows account creation, the app must provide an appropriate account-deletion process, including any required web-based request route. Use the product's own account settings or contact us for instructions. This general contact route does not replace an in-app deletion feature where one is required.</p>
         </section>
@@ -116,7 +131,7 @@ const toc = [
         <section id="security">
           <h2>9. Data Security</h2>
           <p>We use reasonable technical and organizational measures intended to protect information against unauthorized access, loss, misuse, alteration or disclosure. However, no website, application, transmission or storage method can be guaranteed to be completely secure.</p>
-          <p>Please avoid sending passwords, payment-card details or other highly sensitive information through a general contact form.</p>
+          <p>Please avoid sending passwords, payment-card details or other highly sensitive information by email or through a contact form.</p>
         </section>
 
         <section id="rights">
