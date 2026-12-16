@@ -9,7 +9,7 @@ export const meta: PolicyMeta = {
   heading: "ZigZag Zoom Privacy Policy",
   intro: "ZigZag Zoom is an endless runner where you zigzag through bazaars, jungles and neon cities. Here is exactly what happens to your data while you run, spin and collect rewards.",
   effectiveDate: "4 December 2026",
-  lastUpdated: "4 December 2026",
+  lastUpdated: "16 December 2026",
   toc: [
     { id: 'who', label: 'Who runs ZigZag Zoom' },
     { id: 'short-version', label: 'The short version' },

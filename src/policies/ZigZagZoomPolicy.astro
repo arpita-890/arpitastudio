@@ -37,11 +37,11 @@ const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
     <h2>{n('gameplay')}. Runs, Scores and Coins</h2>
     <p>Everything that makes up your game is stored in ZigZag Zoom's private storage on your device:</p>
     <ul>
-      <li>Best score and recent run results</li>
-      <li>Coin balance</li>
+      <li>Best score and total jumps</li>
+      <li>Coin balance and lifetime coins</li>
+      <li>Achievements and daily streak</li>
       <li>Runners you have unlocked (Chai Wala, Dancing Aunty, Samosa Astronaut and the rest) and the one you picked</li>
-      <li>Power-ups you own</li>
-      <li>Sound, music and vibration settings</li>
+      <li>Sound and music settings</li>
     </ul>
     <p>
       None of this is sent to us. There are no online leaderboards, so your scores are never published. Uninstalling the
@@ -66,7 +66,7 @@ const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
       game the ad was completed so it can give you your reward. The game learns only “completed” or “not completed”, nothing
       about you.
     </p>
-    <p>The game may also show a full-screen ad between some runs, and a banner on some menus.</p>
+    <p>The game may also show a full-screen ad between some runs.</p>
   </section>
 
   <section id="admob">
@@ -101,7 +101,7 @@ const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
   <section id="choices">
     <h2>{n('choices')}. Your Ad Choices</h2>
     <ul>
-      <li><strong>EEA, UK and Switzerland:</strong> you are asked for consent before personalized ads, and can change your answer from the game's settings.</li>
+      <li><strong>EEA, UK and Switzerland:</strong> you are asked for consent before personalized ads, and can change your answer from <strong>Privacy choices</strong> on the main menu.</li>
       <li><strong>US states with privacy laws:</strong> you can opt out of the sale or sharing of your data for targeted advertising from the same settings option.</li>
       <li><strong>Anywhere:</strong> delete your advertising ID in <em>Settings › Privacy › Ads</em> (Android 12+) or opt out in <em>Settings › Google › Ads</em> on older phones, and manage Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>.</li>
     </ul>
@@ -114,7 +114,6 @@ const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
       <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
       <tbody>
         <tr><td>Internet, network state</td><td>Loading ads</td></tr>
-        <tr><td>Vibrate</td><td>A buzz when you crash or grab a power-up</td></tr>
         <tr><td>Advertising ID (<code>AD_ID</code>)</td><td>Letting the AdMob SDK read the advertising ID</td></tr>
       </tbody>
     </table>
