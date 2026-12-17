@@ -18,7 +18,7 @@ const { game } = Astro.props;
       {game.tags.map((tag) => <li>{tag}</li>)}
     </ul>
     <div class="actions">
-      <PlayBadge href={playUrl(game)} />
+      <PlayBadge href={playUrl(game)} comingSoon={game.comingSoon} />
       <a class="btn more" href={`/${game.slug}/`}>More about {game.name} →</a>
     </div>
   </div>

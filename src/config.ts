@@ -22,6 +22,8 @@ export interface Game {
   icon: string;
   tags: string[];
   packageId: string;
+  /** Not on Google Play yet: shows "Coming soon to Google Play" instead of a store link. */
+  comingSoon?: boolean;
   /** Card background colour */
   bg: string;
 }
@@ -101,6 +103,32 @@ export const GAMES: Game[] = [
     tags: ['✂️ Rope-cutting puzzles', '⭐ Three stars per level', '♾️ Endless levels', '👾 Hungry monsters'],
     packageId: 'com.arpitamalik.munchymonsters',
     bg: '#c6f0c2',
+  },
+  {
+    slug: 'dice-roguelike',
+    name: 'Dice Roguelike',
+    kind: 'Dice roguelike · Strategy',
+    description:
+      'Roll, hold and combo your way past rising targets. Buy relics between rounds and build a run that breaks the score.',
+    seoTitle: 'Dice Roguelike: Dice Combo Roguelike Game for Android',
+    seoDescription:
+      'Dice Roguelike is a free Balatro-style dice roguelike for Android. Roll dice into scoring combos, beat each round and buy upgrades between rounds.',
+    about: [
+      'Dice Roguelike is a Balatro-style roguelike played with dice. Each round has a score target: roll your five dice, lock the ones you want to keep, re-roll the rest and play the best combo you can make.',
+      'Clear a round to earn coins, then spend them in the shop on upgrades for your dice and combos. Survive eight rounds and two boss fights to win the run. Every run plays out differently.',
+    ],
+    features: [
+      { title: 'Roll into combos', text: 'Lock and re-roll your dice to build pairs, straights, full houses and more.' },
+      { title: 'Shop between rounds', text: 'Spend the coins you earn on dice upgrades and stronger combos.' },
+      { title: 'Relics', text: 'Collect relics that boost your chips and mult, and build a different strategy every run.' },
+      { title: 'Boss rounds', text: 'Bosses like Ravana’s Curse and the Tax Collector twist the rules of their round.' },
+    ],
+    genre: 'Strategy',
+    icon: '/assets/dice-roguelike.png',
+    tags: ['🎲 Dice combos', '🛒 Upgrade shop', '✨ Relics', '🎯 8 rounds'],
+    packageId: 'com.arpitastudio.diceroguelike',
+    comingSoon: true,
+    bg: '#ffe48a',
   },
 ];
 

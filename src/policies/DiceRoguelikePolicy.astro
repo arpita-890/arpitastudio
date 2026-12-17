@@ -1,0 +1,223 @@
+---
+// The full Dice Roguelike Privacy Policy. Rendered both on /dice-roguelike/privacy-policy/ and at
+// the bottom of /dice-roguelike/, so the two can never disagree.
+import { DEVELOPER_NAME, GAMES, PRIVACY_EMAIL, SITE_URL, playUrl } from '../config';
+import { meta } from './dice-roguelike';
+
+const game = GAMES.find((g) => g.slug === 'dice-roguelike')!;
+const deletionMail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Dice Roguelike data deletion request')}`;
+const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+  <section id="who">
+    <h2>{n('who')}. Who Runs Dice Roguelike</h2>
+    <p>
+      Dice Roguelike is developed and published on Google Play by <strong>{DEVELOPER_NAME}</strong> (“we”, “us”). We decide
+      how the game handles data and we answer for it. Privacy contact: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
+    </p>
+    <p>
+      Store listing: {game.comingSoon ? 'Dice Roguelike is coming soon to Google Play.' : <a href={playUrl(game)} {...ext}>Dice Roguelike on Google Play</a>}
+      Game page: <a href="/dice-roguelike/">{SITE_URL}/dice-roguelike/</a>.
+    </p>
+  </section>
+
+  <section id="short-version">
+    <h2>{n('short-version')}. The Short Version</h2>
+    <ul>
+      <li>No account, no login, no profile. We never ask for your name, email or contacts.</li>
+      <li>We run no servers, and the game sends nothing to us. Your settings stay <strong>on your phone</strong>.</li>
+      <li>The game is free and shows ads from <strong>Google AdMob</strong>. Google collects some data to show and measure them.</li>
+      <li>Where the law requires it, a <strong>consent message</strong> from Google asks for your choice before any ad loads.</li>
+      <li>The optional <strong>Remove Ads</strong> purchase is handled by Google Play. We never see your payment details.</li>
+      <li>The game has no analytics tools of its own. We never sell your data.</li>
+    </ul>
+  </section>
+
+  <section id="on-device">
+    <h2>{n('on-device')}. Data Stored on Your Device</h2>
+    <p>The game saves a few small settings in its private storage on your device, so they are kept between sessions:</p>
+    <ul>
+      <li>Sound and music on or off, and their volume levels</li>
+      <li>Fast animations, reduce effects and vibration settings</li>
+      <li>Whether you have seen How to Play and the first-round hints</li>
+      <li>Whether you own Remove Ads, so the game knows to skip ads even when you're offline</li>
+    </ul>
+    <p>
+      None of this is sent to us. A run in progress is kept only in memory: it isn't saved to storage, and it ends when
+      Android closes the game. If Android backup is turned on, Android may include these settings in your device's backup
+      to your Google account, under Google's terms. There are no online leaderboards, so nothing about your play is published.
+    </p>
+  </section>
+
+  <section id="ads">
+    <h2>{n('ads')}. Ads (Google AdMob)</h2>
+    <p>Dice Roguelike is free and shows ads using the Google Mobile Ads SDK. There are two kinds:</p>
+    <ul>
+      <li>
+        <strong>Rewarded ads</strong>, only when you choose to watch one, to revive after a failed round, get bonus coins or
+        get a free shop reroll.
+      </li>
+      <li>
+        <strong>Full-screen ads after Game Over</strong>, starting from the second finished run of a session and at most once
+        every three minutes.
+      </li>
+    </ul>
+    <p>The game shows no banner ads. No ad is loaded until the consent step in section {n('consent')} is complete.</p>
+    <p>
+      To show ads, measure them and prevent fraud, the Google Mobile Ads SDK collects and shares with Google:
+    </p>
+    <div style="overflow-x: auto">
+      <table>
+        <thead><tr><th>Data</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Device or other IDs</td><td>Advertising ID, app set ID</td></tr>
+          <tr><td>Approximate location</td><td>Worked out from your IP address</td></tr>
+          <tr><td>App activity</td><td>App launches, taps, ad views and ad clicks</td></tr>
+          <tr><td>App info and performance</td><td>Crash logs and diagnostics about the app and its ads</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      This data is sent over encrypted connections. Google uses it as an independent controller under the
+      <a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a>. See
+      <a href="https://policies.google.com/technologies/partner-sites" {...ext}>how Google uses information from apps that use its services</a>.
+      Ads may be personalized only if you allow it (see section {n('consent')}).
+    </p>
+    <p>
+      You can reset or delete your advertising ID, or opt out of personalized ads, in your phone's settings: usually
+      <em>Settings › Privacy › Ads</em> or <em>Settings › Google › Ads</em>, depending on your device.
+    </p>
+  </section>
+
+  <section id="consent">
+    <h2>{n('consent')}. The Consent Message</h2>
+    <p>
+      Each time you start the game, it uses Google's User Messaging Platform to check whether a consent message is needed
+      where you are, such as in the European Economic Area, the United Kingdom and Switzerland. If one is needed, Google's
+      message asks whether ads may use your data, for example to personalize them. Ads only load once the game is allowed
+      to request them. If you say no, you may still see non-personalized or limited ads.
+    </p>
+    <p>
+      You can change your answer at any time with the <strong>PRIVACY SETTINGS</strong> button on the game's main menu. If
+      no choice is needed in your region, the game tells you so. Your answer is stored on your device by Google's library.
+    </p>
+  </section>
+
+  <section id="remove-ads">
+    <h2>{n('remove-ads')}. Remove Ads Purchase</h2>
+    <p>
+      <strong>Remove Ads</strong> is an optional one-time in-app purchase made through Google Play Billing. It turns off the
+      full-screen ads after Game Over. Rewarded ads stay available, but only if you choose to watch them.
+    </p>
+    <ul>
+      <li>Google Play takes the payment under the <a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/" {...ext}>Google Play Terms of Service</a>. The game never sees your card or payment details.</li>
+      <li>On your phone, the game asks Google Play whether your Google account owns Remove Ads, confirms a new purchase with Google Play, and saves the answer on your device. It sends this nowhere else.</li>
+      <li><strong>RESTORE PURCHASE</strong> in the game's settings restores it on a new phone signed in to the same Google account. If a purchase is refunded, ads come back.</li>
+      <li>Google gives us limited order records, such as an order number, the product, price, date and country, so we can handle refunds and keep our accounts.</li>
+    </ul>
+  </section>
+
+  <section id="third-parties">
+    <h2>{n('third-parties')}. Third-Party Services</h2>
+    <p>The game uses only these services, all run by Google:</p>
+    <div class="sdk">
+      <p><strong>Google Mobile Ads SDK (AdMob)</strong>: shows and measures ads. <a href="https://support.google.com/admob/answer/6128543" {...ext}>Google's AdMob privacy info</a></p>
+    </div>
+    <div class="sdk">
+      <p><strong>Google User Messaging Platform</strong>: shows the consent message and privacy settings. <a href="https://developers.google.com/admob/android/privacy" {...ext}>About the UMP SDK</a></p>
+    </div>
+    <div class="sdk">
+      <p><strong>Google Play Billing</strong>: handles the Remove Ads purchase. <a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a></p>
+    </div>
+    <p>
+      Google Play, which distributes the game, may also collect information when you use the Play Store. We do not use any
+      other analytics, crash-reporting or tracking tools. We do not sell, rent or trade your data. We would share the emails
+      you send us only where the law requires it, or with a buyer of the game, who would be bound by this policy.
+    </p>
+  </section>
+
+  <section id="permissions">
+    <h2>{n('permissions')}. Permissions</h2>
+    <div style="overflow-x: auto">
+      <table>
+        <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Internet, network state</td><td>Loading ads, showing the consent message and talking to Google Play</td></tr>
+          <tr><td>Advertising ID (added by the Google ads library)</td><td>Used by Google to show and measure ads, according to your consent and phone settings</td></tr>
+          <tr><td>Billing (added by the Google Play Billing library)</td><td>The optional Remove Ads purchase</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Vibration uses your phone's touch feedback and needs no permission.</p>
+  </section>
+
+  <section id="not-collected">
+    <h2>{n('not-collected')}. What We Never Collect</h2>
+    <p>
+      Dice Roguelike does not ask for or access your name, email, phone number, contacts, photos, files, camera, microphone,
+      SMS, call logs or precise location.
+    </p>
+  </section>
+
+  <section id="protection">
+    <h2>{n('protection')}. Protection</h2>
+    <p>
+      Your settings are kept in storage that Android reserves for this game alone. Google's libraries send their data over
+      encrypted connections. We hold no player data on our side.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>{n('retention')}. Retention and Deletion</h2>
+    <div style="overflow-x: auto">
+      <table>
+        <thead><tr><th>Data</th><th>How to delete it</th></tr></thead>
+        <tbody>
+          <tr><td>Settings and purchase status on your phone</td><td>Uninstall, or <em>Settings › Apps › Dice Roguelike › Storage › Clear storage</em>. A purchase you own can be restored afterwards.</td></tr>
+          <tr><td>Data collected by Google for ads</td><td>Reset or delete your advertising ID, and use <a href="https://myaccount.google.com/" {...ext}>myaccount.google.com</a>. Google keeps it as its policy describes.</td></tr>
+          <tr><td>Purchase records at Google Play</td><td>Kept by Google and by us as long as the law requires for tax and accounting</td></tr>
+          <tr><td>Emails you send us</td><td>Kept until your request is handled. Ask us to delete them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      For any deletion request, email <a href={deletionMail}>{PRIVACY_EMAIL}</a> with the subject “Dice Roguelike data
+      deletion request”. We act on it within 30 days.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2>{n('rights')}. Your Rights</h2>
+    <p>
+      Under laws such as the GDPR, UK GDPR, India's Digital Personal Data Protection Act 2023 and the CCPA/CPRA, you may be
+      able to access, correct, delete or port your data, object to or restrict processing, withdraw consent and complain to
+      a regulator. Email us and we will help. For data Google holds, we will point you to Google's own tools.
+    </p>
+  </section>
+
+  <section id="age">
+    <h2>{n('age')}. Children</h2>
+    <p>
+      Dice Roguelike is not directed at children under 13, and its ads are not set up for children. We do not knowingly
+      collect personal information from children under 13. If you believe a child has given us personal information,
+      contact us and we will delete it.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>{n('changes')}. Changes</h2>
+    <p>
+      If the game starts using data in a new way, for example new ad types, online leaderboards or cloud save, we will
+      update this page first, with a new “Last updated” date, and announce big changes in the game.
+    </p>
+  </section>
+
+  <section id="reach-us">
+    <h2>{n('reach-us')}. Reach Us</h2>
+    <div class="contact-card">
+      <p><strong>{DEVELOPER_NAME}</strong>, developer of Dice Roguelike</p>
+      <p><strong>Email:</strong> <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></p>
+      <p><strong>Website:</strong> <a href={`${SITE_URL}/dice-roguelike/`}>{SITE_URL}/dice-roguelike/</a></p>
+    </div>
+  </section>

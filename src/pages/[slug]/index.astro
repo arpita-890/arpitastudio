@@ -35,7 +35,7 @@ const jsonLd = [
     applicationSubCategory: game.genre,
     genre: game.genre,
     operatingSystem: 'Android',
-    installUrl: playUrl(game),
+    ...(game.comingSoon ? {} : { installUrl: playUrl(game) }),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
     publisher: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
@@ -74,7 +74,7 @@ const jsonLd = [
       <ul class="tags">
         {game.tags.map((tag) => <li>{tag}</li>)}
       </ul>
-      <PlayBadge href={playUrl(game)} />
+      <PlayBadge href={playUrl(game)} comingSoon={game.comingSoon} />
     </div>
   </header>
 
