@@ -7,18 +7,26 @@ import { DEVELOPER_NAME, GAMES, SITE_URL } from '../../config';
 const game = GAMES.find((g) => g.slug === 'dice-roguelike')!;
 const pageUrl = `${SITE_URL}/dice-roguelike/privacy-policy/`;
 
+// meta.lastUpdated is written like "17 December 2026"; schema.org wants 2026-12-17.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const [day, month, year] = meta.lastUpdated.split(' ');
+const monthNo = MONTHS.indexOf(month) + 1;
+if (!monthNo) throw new Error(`meta.lastUpdated must look like "17 December 2026", got "${meta.lastUpdated}"`);
+const dateModified = `${year}-${String(monthNo).padStart(2, '0')}-${day.padStart(2, '0')}`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Dice Roguelike Privacy Policy',
+  name: meta.heading,
   url: pageUrl,
-  about: { '@type': 'MobileApplication', name: 'Dice Roguelike', url: `${SITE_URL}/dice-roguelike/`, operatingSystem: 'Android' },
+  dateModified,
+  about: { '@type': 'MobileApplication', name: game.name, url: `${SITE_URL}/dice-roguelike/`, operatingSystem: 'Android' },
   publisher: { '@type': 'Organization', name: DEVELOPER_NAME, url: SITE_URL },
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Arpita Studio', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Dice Roguelike', item: `${SITE_URL}/dice-roguelike/` },
+      { '@type': 'ListItem', position: 2, name: game.name, item: `${SITE_URL}/dice-roguelike/` },
       { '@type': 'ListItem', position: 3, name: 'Privacy Policy', item: pageUrl },
     ],
   },

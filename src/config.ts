@@ -18,6 +18,8 @@ export interface Game {
   /** Longer copy for the app page, one paragraph per entry. */
   about: string[];
   features: { title: string; text: string }[];
+  /** Phone screenshots (portrait), shown on the app page. Files go in public/assets/<slug>/. */
+  screenshots?: { src: string; alt: string }[];
   genre: string;
   icon: string;
   tags: string[];
@@ -109,23 +111,24 @@ export const GAMES: Game[] = [
     name: 'Dice Roguelike',
     kind: 'Dice roguelike · Strategy',
     description:
-      'Roll, hold and combo your way past rising targets. Buy relics between rounds and build a run that breaks the score.',
+      'Roll, hold and reroll your way into dice combos. Collect relics, shop between rounds and beat all 8 rounds to win the run.',
     seoTitle: 'Dice Roguelike: Dice Combo Roguelike Game for Android',
     seoDescription:
-      'Dice Roguelike is a free Balatro-style dice roguelike for Android. Roll dice into scoring combos, beat each round and buy upgrades between rounds.',
+      'Dice Roguelike is a free dice roguelike for Android. Roll five dice into combos, collect relics, shop between rounds and beat 8 rounds and 2 bosses.',
     about: [
-      'Dice Roguelike is a Balatro-style roguelike played with dice. Each round has a score target: roll your five dice, lock the ones you want to keep, re-roll the rest and play the best combo you can make.',
-      'Clear a round to earn coins, then spend them in the shop on upgrades for your dice and combos. Survive eight rounds and two boss fights to win the run. Every run plays out differently.',
+      'Dice Roguelike is a roguelike played with five dice. Each round has a score target. You get three rolls: tap the dice you want to hold, reroll the rest, then score the best combo you can make, from a Pair up to Five of a Kind.',
+      'Clear a round to earn coins, plus a bonus for every roll you did not use, then spend them in the shop on relics, dice upgrades and stronger combos. A run is 8 rounds, with a random boss in rounds 4 and 8 that bends the rules. Beat round 8 to win.',
     ],
     features: [
-      { title: 'Roll into combos', text: 'Lock and re-roll your dice to build pairs, straights, full houses and more.' },
-      { title: 'Shop between rounds', text: 'Spend the coins you earn on dice upgrades and stronger combos.' },
-      { title: 'Relics', text: 'Collect relics that boost your chips and mult, and build a different strategy every run.' },
-      { title: 'Boss rounds', text: 'Bosses like Ravana’s Curse and the Tax Collector twist the rules of their round.' },
+      { title: 'Dice combos', text: 'Score Pairs, Straights, Full Houses and more. Each combo has its own chips and mult.' },
+      { title: 'Hold and reroll', text: 'Three rolls a round: hold the dice you want to keep and reroll the rest.' },
+      { title: 'Relics', text: 'Carry up to five relics, like the Chai Cup and Patang Kite, for extra chips, mult, rerolls and coins.' },
+      { title: 'The shop', text: 'Between rounds, buy relics, upgrade your dice and level up your favourite combos.' },
     ],
+    screenshots: [],
     genre: 'Strategy',
     icon: '/assets/dice-roguelike.png',
-    tags: ['🎲 Dice combos', '🛒 Upgrade shop', '✨ Relics', '🎯 8 rounds'],
+    tags: ['🎲 Dice combos', '🔒 Hold & reroll', '✨ Relics', '🛒 Shop', '🎯 8 rounds'],
     packageId: 'com.arpitastudio.diceroguelike',
     comingSoon: true,
     bg: '#ffe48a',
