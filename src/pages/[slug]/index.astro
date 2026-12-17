@@ -1,9 +1,12 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import PlayBadge from '../../components/PlayBadge.astro';
 import PolicyBody from '../../components/PolicyBody.astro';
+import PrivacyCard from '../../components/PrivacyCard.astro';
 import { POLICIES } from '../../policies';
 import { DEVELOPER_NAME, GAMES, SITE_URL, playUrl, type Game } from '../../config';
 
@@ -21,6 +24,12 @@ const privacyUrl = `/${game.slug}/privacy-policy/`;
 const policy = POLICIES[game.slug];
 if (!policy) throw new Error(`No privacy policy for ${game.slug}: add it in src/policies/`);
 const PolicyText = policy.Body;
+// Link to the standalone policy only if this game's own page exists
+// (src/pages/<slug>/privacy-policy.astro); never fall back to another game's.
+// Checked on disk: importing the page (e.g. via import.meta.glob) would pull its
+// global PolicyLayout styles into this page.
+const hasPolicyPage = existsSync(join(process.cwd(), 'src/pages', game.slug, 'privacy-policy.astro'));
+if (!hasPolicyPage) console.warn(`[privacy] ${game.name} has no page at ${privacyUrl}: add src/pages/${game.slug}/privacy-policy.astro`);
 const others = GAMES.filter((g) => g.slug !== game.slug);
 
 const jsonLd = [
@@ -78,10 +87,13 @@ const jsonLd = [
     </div>
   </header>
 
-  <section class="wrap about">
-    <h2>About {game.name}</h2>
-    {game.about.map((para) => <p>{para}</p>)}
-  </section>
+  <div class="wrap top">
+    <section class="about">
+      <h2>About {game.name}</h2>
+      {game.about.map((para) => <p>{para}</p>)}
+    </section>
+    {hasPolicyPage && <PrivacyCard gameName={game.name} href={privacyUrl} bg={game.bg} />}
+  </div>
 
   {
     game.screenshots && game.screenshots.length > 0 && (
@@ -123,7 +135,7 @@ const jsonLd = [
           {policy.toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
         </ol>
       </nav>
-      <p class="standalone">Also at <a href={privacyUrl}>{SITE_URL}{privacyUrl}</a></p>
+      {hasPolicyPage && <p class="standalone">Also at <a href={privacyUrl}>{SITE_URL}{privacyUrl}</a></p>}
     </div>
     <div class="privacy-text">
       <PolicyBody><PolicyText /></PolicyBody>
@@ -174,6 +186,8 @@ const jsonLd = [
 
   section { margin-bottom: 70px; }
   section h2 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 20px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; margin-bottom: 70px; }
+  .top .about { margin-bottom: 0; }
   .about p { max-width: 760px; font-size: 19px; }
 
   .shots ul { list-style: none; margin: 0; padding: 0 0 16px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; }
@@ -208,5 +222,6 @@ const jsonLd = [
     .hero img { width: 160px; margin: 0 auto; }
     .tags { justify-content: center; }
     .privacy-head, .privacy-text { padding: 26px 20px; }
+    .top { grid-template-columns: 1fr; gap: 24px; }
   }
 </style>
