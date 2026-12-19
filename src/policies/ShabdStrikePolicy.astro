@@ -1,0 +1,128 @@
+---
+// The full Shabd Strike Privacy Policy. Rendered both on /shabd-strike/privacy-policy/ and at
+// the bottom of /shabd-strike/, so the two can never disagree.
+import { DEVELOPER_NAME, GAMES, PRIVACY_EMAIL, playUrl } from '../config';
+import { meta } from './shabd-strike';
+
+const game = GAMES.find((g) => g.slug === 'shabd-strike')!;
+const deletionMail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Shabd Strike data deletion request')}`;
+const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+  <section id="overview">
+    <h2>{n('overview')}. Overview</h2>
+    <p>
+      Shabd Strike is an Android game made by <strong>{DEVELOPER_NAME}</strong> (“we”). This policy explains what data
+      the game uses and why. {game.comingSoon
+        ? 'The game is coming soon to Google Play.'
+        : <>It is available on <a href={playUrl(game)} {...ext}>Google Play</a>.</>}
+    </p>
+    <ul>
+      <li>There are no accounts. The game never asks for your name, email or contacts.</li>
+      <li>We run no servers for the game. It sends no data to us.</li>
+      <li>The game shows ads from Google AdMob. Google collects and shares some data to show them.</li>
+      <li>We add no analytics tools of our own, and we never sell your data for money.</li>
+    </ul>
+    <p>
+      The game uses two Google services: <a href="https://support.google.com/admob/answer/6128543" {...ext}>Google AdMob</a>
+      for ads and the <a href="https://developers.google.com/admob/android/privacy" {...ext}>User Messaging Platform</a> for
+      consent.
+    </p>
+  </section>
+
+  <section id="on-device">
+    <h2>{n('on-device')}. Data Stored on Your Device</h2>
+    <p>The game saves your progress and settings on your phone:</p>
+    <ul>
+      <li>Best scores, stars and level progress</li>
+      <li>Your word book: which words you have met and how well you know them</li>
+      <li>Coins, keyboard themes and your daily streak, with the last day you played</li>
+      <li>Sound, music, vibration and keyboard settings</li>
+    </ul>
+    <p>
+      We cannot see this data. If Android backup is turned on, your phone may save a copy in your own Google account, or
+      move it to your new phone. The game needs internet access only for ads. It never asks for your location, camera,
+      microphone, contacts or files.
+    </p>
+  </section>
+
+  <section id="typing">
+    <h2>{n('typing')}. Typing and Pronunciation</h2>
+    <p>
+      The game has its own on-screen keyboard. The letters you type are used only to play and to search your word book. They
+      are not stored or sent anywhere.
+    </p>
+    <p>
+      To pronounce a word, the game passes that word to the text-to-speech engine of your phone. It is always a word from the
+      game, never something about you. The engine is a separate app, such as Speech Services by Google, with its own privacy
+      policy, and some voices may use the internet.
+    </p>
+  </section>
+
+  <section id="ads">
+    <h2>{n('ads')}. Ads and Consent</h2>
+    <p>The game uses Google AdMob to show three kinds of ads. None of them appear while you are playing a level:</p>
+    <ul>
+      <li><strong>Banner ads</strong> on the home screen and the result screens.</li>
+      <li><strong>Full-screen ads</strong> after every three games or levels, at least two minutes apart.</li>
+      <li><strong>Rewarded ads</strong>, only when you choose to watch one, to double your coins.</li>
+    </ul>
+    <p>To show and measure ads, for analytics and to prevent fraud, AdMob collects and shares with Google and its partners:</p>
+    <ul>
+      <li>Your advertising ID, app set ID and similar device identifiers</li>
+      <li>Your IP address, which can be used to estimate your approximate location</li>
+      <li>App activity, such as app launches, taps and ad views</li>
+      <li>Crash logs and diagnostics</li>
+    </ul>
+    <p>
+      This data is encrypted in transit. Google handles it under its own
+      <a href="https://policies.google.com/privacy" {...ext}>Privacy Policy</a>. Learn
+      <a href="https://policies.google.com/technologies/partner-sites" {...ext}>how Google uses data from apps</a>.
+    </p>
+    <p>
+      <strong>Your consent.</strong> Where the law requires it, such as in the EEA, the UK and Switzerland, Google's consent
+      message asks for your choice before any ad loads. Where this applies, you can change your choice at any time with
+      <strong>AD PRIVACY CHOICES</strong> in the game's settings. Everywhere, you can reset or delete your advertising ID in
+      your phone's settings. You can also play offline. No new ads load then.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>{n('retention')}. Data Retention and Deletion</h2>
+    <ul>
+      <li><strong>Data on your phone:</strong> kept until you uninstall the game or clear its storage in your phone's app settings.</li>
+      <li><strong>Backup copies:</strong> manage or delete them in the backup settings of your Google account.</li>
+      <li><strong>Data collected by Google:</strong> kept under Google's own policy. Reset or delete your advertising ID, or use <a href="https://myaccount.google.com/" {...ext}>myaccount.google.com</a>.</li>
+      <li><strong>Emails you send us:</strong> kept until we have answered, then deleted on request.</li>
+    </ul>
+    <p>
+      To ask us to delete data, email <a href={deletionMail}>{PRIVACY_EMAIL}</a> with the subject “Shabd Strike data
+      deletion request”. We act on deletion requests within 30 days.
+    </p>
+  </section>
+
+  <section id="rights">
+    <h2>{n('rights')}. Your Rights</h2>
+    <p>
+      Under laws such as the GDPR, the UK GDPR, India's Digital Personal Data Protection Act 2023 and the CCPA/CPRA, you may
+      have the right to access, correct, delete or port your data, to object to or restrict its use, to withdraw your
+      consent, and to complain to a data protection authority. Email us at <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> and we will help.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2>{n('children')}. Children</h2>
+    <p>
+      Shabd Strike is for players aged 13 and over. It is not directed at children under 13, and we do not knowingly
+      collect their data. If you think a child has shared data with us, contact us and we will delete it.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>{n('contact')}. Changes and Contact</h2>
+    <p>
+      If the game starts using data in a new way, we will update this page and its “Last updated” date first.
+    </p>
+    <p>Questions? Email {DEVELOPER_NAME} at <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.</p>
+  </section>

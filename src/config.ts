@@ -133,6 +133,33 @@ export const GAMES: Game[] = [
     comingSoon: true,
     bg: '#ffe48a',
   },
+  {
+    slug: 'shabd-strike',
+    name: 'Shabd Strike',
+    kind: 'Typing shooter · Vocabulary',
+    description:
+      'Type the word, destroy the ship and remember it forever. Learn English words and their meanings in a neon typing shooter.',
+    seoTitle: 'Shabd Strike: Learn English Typing Game for Android',
+    seoDescription:
+      'Shabd Strike is a free typing shooter for Android that builds your English vocabulary: 150 words with meanings, 10 themed levels, bosses and quizzes.',
+    about: [
+      'Shabd Strike is a typing shooter that builds your English vocabulary while you play. Every enemy carries a useful English word and its meaning. Type the word to blast the enemy, then type it again from memory.',
+      'Play through 10 themed levels, from Everyday Power Words to Master Words, each with a quiz at the end. Words you mistype come back more often, so you practise what you need. It plays offline and needs no account.',
+    ],
+    features: [
+      { title: 'Learn and recall', text: 'First read the word and its meaning. Later, see only the meaning and first letter, and type the whole word.' },
+      { title: 'Your word book', text: 'Collect words and watch them grow from New to Learning, Known and Mastered.' },
+      { title: 'Hear it', text: 'Listen to the pronunciation with the voice of your phone, and read an example sentence for each word.' },
+      { title: 'Arcade action', text: 'Shields, zigzag ships, giant bosses and combos, plus an endless mode after level 10.' },
+    ],
+    screenshots: [],
+    genre: 'Word',
+    icon: '/assets/shabd-strike.png',
+    tags: ['⌨️ Typing shooter', '📖 150 words', '🚀 10 levels', '🧠 Quizzes', '📴 Plays offline'],
+    packageId: 'com.arpitastudio.shabdstrike',
+    comingSoon: true,
+    bg: '#b9c6ff',
+  },
 ];
 
 export const playUrl = (game: Game) => `https://play.google.com/store/apps/details?id=${game.packageId}`;

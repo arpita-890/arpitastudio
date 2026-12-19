@@ -9,6 +9,8 @@ import MunchyMonstersPolicy from './MunchyMonstersPolicy.astro';
 import { meta as munchyMonsters } from './munchy-monsters';
 import DiceRoguelikePolicy from './DiceRoguelikePolicy.astro';
 import { meta as diceRoguelike } from './dice-roguelike';
+import ShabdStrikePolicy from './ShabdStrikePolicy.astro';
+import { meta as shabdStrike } from './shabd-strike';
 import type { PolicyMeta } from './types';
 
 export const POLICIES: Record<string, PolicyMeta & { Body: any }> = {
@@ -16,4 +18,5 @@ export const POLICIES: Record<string, PolicyMeta & { Body: any }> = {
   'zigzag-zoom': { ...zigZagZoom, Body: ZigZagZoomPolicy },
   'munchy-monsters': { ...munchyMonsters, Body: MunchyMonstersPolicy },
   'dice-roguelike': { ...diceRoguelike, Body: DiceRoguelikePolicy },
+  'shabd-strike': { ...shabdStrike, Body: ShabdStrikePolicy },
 };
