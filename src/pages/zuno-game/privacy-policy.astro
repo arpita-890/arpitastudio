@@ -1,0 +1,25 @@
+---
+// Zuno is not in GAMES (src/config.ts), so it has no home-page card or app page
+// yet and this page links back to the home page.
+import PolicyLayout from '../../layouts/PolicyLayout.astro';
+import Policy from '../../policies/ZunoPolicy.astro';
+import { meta } from '../../policies/zuno-game';
+---
+
+<PolicyLayout
+  title={meta.title}
+  description={meta.description}
+  heading={meta.heading}
+  intro={meta.intro}
+  effectiveDate={meta.effectiveDate}
+  lastUpdated={meta.lastUpdated}
+  toc={meta.toc}
+  heroBg="#e6c8ff"
+>
+  <Fragment slot="notice">
+    This policy is for the <strong>Zuno</strong> Android app (package <code>com.arpitastudio.zuno</code>) only. Our website
+    is covered by the <a href="/privacy-policy/">Arpita Studio Privacy Policy</a>.
+  </Fragment>
+
+  <Policy />
+</PolicyLayout>

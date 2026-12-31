@@ -1,0 +1,188 @@
+---
+// The full Zuno Privacy Policy, shown on /zuno-game/privacy-policy/.
+import { DEVELOPER_NAME, PRIVACY_EMAIL, SITE_URL } from '../config';
+import { meta } from './zuno-game';
+
+const deletionMail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Zuno data deletion request')}`;
+const n = (id: string) => meta.toc.findIndex((t) => t.id === id) + 1;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+  <section id="introduction">
+    <h2>{n('introduction')}. Introduction</h2>
+    <p>
+      Zuno is an Android card game made by <strong>{DEVELOPER_NAME}</strong> (“we”, “us”). You can play against bots, share
+      one phone, or play with friends nearby. This policy explains what data the game uses and why.
+    </p>
+    <ul>
+      <li>There are no accounts and no login.</li>
+      <li>There are no ads and no in-app purchases.</li>
+      <li>We run no servers for the game. It sends no data to us.</li>
+      <li>We add no analytics or crash reporting tools. Google's Nearby service, which connects phones, collects some
+        technical data of its own. See <a href="#third-parties">Third-party services</a>.</li>
+    </ul>
+  </section>
+
+  <section id="collect">
+    <h2>{n('collect')}. Information We Collect</h2>
+
+    <h3>Saved on your phone</h3>
+    <p>The game saves these on your phone. We cannot see them:</p>
+    <ul>
+      <li>Your player name and avatar. The name is “Player” until you change it, and it does not need to be your real name.</li>
+      <li>Coins, win streaks and daily rewards, with the last day you claimed one</li>
+      <li>The card backs and table themes you own and use</li>
+      <li>Sound, music and vibration settings, and whether you have been offered the practice game</li>
+    </ul>
+    <p>Names you type for “Pass and play” are used only for that game and are not saved to your profile.</p>
+
+    <h3>Shared with nearby players</h3>
+    <p>
+      When you create or join a room, phones talk to each other directly over Bluetooth and Wi-Fi. The game does not use
+      the internet for this.
+    </p>
+    <ul>
+      <li><strong>If you create a room,</strong> your player name is visible to nearby devices that are looking for a Zuno room.</li>
+      <li><strong>If you join a room,</strong> your player name, avatar and the room code you typed are sent to nearby Zuno
+        rooms until one lets you in.</li>
+      <li><strong>During the game,</strong> players in the room see each other's names, avatars, moves and emoji reactions.</li>
+    </ul>
+
+    <h3>Inviting a friend</h3>
+    <p>
+      The invite button opens your phone's share menu with a ready-made message and a Google Play link. You choose the app
+      and the person. The game does not read your contacts, does not see who you invite, and puts no referral code or
+      tracking in the link.
+    </p>
+
+    <h3>Permissions</h3>
+    <table>
+      <thead><tr><th>Permission</th><th>Why the game needs it</th></tr></thead>
+      <tbody>
+        <tr><td>Nearby devices, Bluetooth, Wi-Fi and local network</td><td>To find and connect to friends' phones</td></tr>
+        <tr><td>Location (Android 12 and older only)</td><td>These Android versions require it to find nearby phones. The game never reads or saves your location.</td></tr>
+        <tr><td>Vibration</td><td>To vibrate during play</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The game asks for the nearby and location permissions only when you create or join a room. If you say no, you can
+      still play against bots or on one phone.
+    </p>
+
+    <h3>If you email us</h3>
+    <p>We receive your email address and whatever you write.</p>
+  </section>
+
+  <section id="use">
+    <h2>{n('use')}. How We Use Information</h2>
+    <ul>
+      <li><strong>Data on your phone:</strong> to show your name, keep your progress and remember your settings.</li>
+      <li><strong>Data shared nearby:</strong> to connect the phones and run the game between players.</li>
+      <li><strong>Emails:</strong> to answer you.</li>
+    </ul>
+    <p>We do not sell your data, use it for advertising or build a profile about you.</p>
+  </section>
+
+  <section id="third-parties">
+    <h2>{n('third-parties')}. Third-Party Services</h2>
+    <div class="sdk">
+      <h3>Google Nearby Connections (Google Play services)</h3>
+      <p>
+        Connects phones when you create or join a room. <a href="https://developers.google.com/nearby/connections/overview" {...ext}>Google says</a>
+        this service collects usage analytics: how quickly and reliably phones find and connect to each other, along with the
+        device model, country, build version and the app's package name.
+      </p>
+      <p>
+        You can turn this off in your phone's settings under <strong>Google → Usage &amp; diagnostics</strong>. The exact
+        place can differ between phones.
+      </p>
+      <p><a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a></p>
+    </div>
+    <div class="sdk">
+      <h3>Google Play</h3>
+      <p>
+        If you get the game from Google Play, Google handles your download. Google may show us install numbers, ratings,
+        reviews and crash reports.
+      </p>
+      <p><a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a></p>
+    </div>
+    <div class="sdk">
+      <h3>Android backup</h3>
+      <p>
+        If backup is turned on, your phone may save a copy of your game data in your own Google account, or move it to your
+        new phone. We cannot see this copy.
+      </p>
+      <p>
+        <a href="https://support.google.com/android/answer/2819582" {...ext}>About Android backup</a> ·
+        <a href="https://policies.google.com/privacy" {...ext}>Google Privacy Policy</a>
+      </p>
+    </div>
+    <p>If you send an invite, the app you choose for it handles the message under its own privacy policy.</p>
+  </section>
+
+  <section id="security">
+    <h2>{n('security')}. Data Storage and Security</h2>
+    <p>
+      Your game data is kept in the game's private storage on your phone, which Android keeps apart from other apps. We
+      have no online database of players.
+    </p>
+    <p>
+      Google says connections between phones in a nearby room are encrypted. Your player name can still be seen by nearby
+      devices while a room is open, so use a nickname. No method of storing or sending data is completely secure.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>{n('retention')}. Data Retention</h2>
+    <ul>
+      <li><strong>Data on your phone:</strong> kept until you clear the game's storage or uninstall it.</li>
+      <li><strong>Nearby games:</strong> the game does not save other players' names or moves after you leave.</li>
+      <li><strong>Backup copies and data collected by Google:</strong> kept under Google's own policies.</li>
+      <li><strong>Emails you send us:</strong> kept as long as needed to help you, or until you ask us to delete them.</li>
+    </ul>
+  </section>
+
+  <section id="deletion">
+    <h2>{n('deletion')}. How to Delete Your Data</h2>
+    <ul>
+      <li><strong>Game data:</strong> open your phone's settings, find Zuno under Apps, then choose Storage and
+        <strong>Clear data</strong>. You can also uninstall the game. This deletes your name, coins and progress from the phone.</li>
+      <li><strong>Backup copies:</strong> delete them in the backup settings of your Google account. Otherwise your old data
+        may come back when you reinstall the game.</li>
+      <li><strong>Emails:</strong> write to <a href={deletionMail}>{PRIVACY_EMAIL}</a> with the subject “Zuno data deletion
+        request”. We act on deletion requests within 30 days.</li>
+    </ul>
+    <p>
+      We hold no game data about you, so we cannot delete it from your phone for you. If you need help with these steps, or
+      want to use any privacy right you have under your local law, email us.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2>{n('children')}. Children's Privacy</h2>
+    <p>
+      We do not knowingly collect personal information from children. The game has no accounts, ads or text chat. Players in
+      a nearby room can see each other's player names, so we ask parents to help children choose a nickname and not use
+      their real name.
+    </p>
+    <p>
+      If you think a child has sent us personal information, for example by email, contact us and we will delete it.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>{n('changes')}. Changes to This Policy</h2>
+    <p>
+      If the game starts using data in a new way, we will update this page and its “Last updated” date first. Please check
+      this page from time to time.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>{n('contact')}. Contact Us</h2>
+    <div class="contact-card">
+      <p><strong>{DEVELOPER_NAME}</strong></p>
+      <p><strong>Email:</strong> <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></p>
+      <p><strong>Website:</strong> <a href={SITE_URL}>{SITE_URL}</a></p>
+    </div>
+  </section>
