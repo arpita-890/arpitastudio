@@ -9,7 +9,7 @@ export const meta: PolicyMeta = {
   heading: "Shabd Strike Privacy Policy",
   intro: "How the Shabd Strike Android game uses your data.",
   effectiveDate: "19 December 2026",
-  lastUpdated: "2 January 2027",
+  lastUpdated: "19 December 2026",
   toc: [
     { id: 'overview', label: 'Overview' },
     { id: 'on-device', label: 'Data stored on your device' },
